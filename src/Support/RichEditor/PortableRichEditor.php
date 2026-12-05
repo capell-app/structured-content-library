@@ -4,10 +4,12 @@ declare(strict_types=1);
 
 namespace Capell\StructuredContentLibrary\Support\RichEditor;
 
+use Capell\StructuredContentLibrary\Actions\EnsurePortableEditorDocumentAction;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\RichEditor\RichContentRenderer;
 use Filament\Forms\Components\RichEditor\StateCasts\RichEditorStateCast;
 use Filament\Schemas\Components\StateCasts\Contracts\StateCast;
+use Illuminate\Validation\ValidationException;
 use Override;
 use Tiptap\Marks\Link;
 use Tiptap\Nodes\CodeBlock;
@@ -15,6 +17,19 @@ use Tiptap\Nodes\OrderedList;
 
 final class PortableRichEditor extends RichEditor
 {
+    #[Override]
+    public function callAfterStateUpdated(bool $shouldBubbleToParents = true): static
+    {
+        try {
+            EnsurePortableEditorDocumentAction::run($this->getRawState());
+        } catch (ValidationException) {
+            // Keep rejected input for form validation: Filament's normalizer discards forbidden nodes.
+            return $this;
+        }
+
+        return parent::callAfterStateUpdated($shouldBubbleToParents);
+    }
+
     #[Override]
     public function getTipTapEditor(): PortableTipTapEditor
     {
