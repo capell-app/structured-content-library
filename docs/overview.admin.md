@@ -6,7 +6,7 @@ Each item can hold a translation per site language: a title, summary, body and p
 
 ## Where to manage it
 
-Go to **Content -> Structured Content Items**. The list shows title, type, Site, status, publication date, and sort order. Search by title, filter by type/status/trash state, and review items in their intended order. Global administrators can drag items to reorder the mixed Site/global list; Site editors can set Sort order in an authorised item's Advanced section.
+Go to **Website > Structured Content Items**. The list shows title, type, Site, status, publication date, and sort order. Search by title, filter by type/status/trash state, and review items in their intended order. Global administrators can drag items to reorder the mixed Site/global list; Site editors can set Sort order in an authorised item's Advanced section.
 
 Choose **Site** to control where an item can be reused. Site editors see only their assigned Sites, with the first available Site selected initially. Global administrators can choose any Site or explicitly select **All sites** to share the item across the installation. Existing items retain their saved scope when reopened. Site-specific items are returned alongside global items only for that Site. The same slug can therefore exist in different Site scopes, but global and site-specific records are not automatically treated as overrides.
 

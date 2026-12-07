@@ -40,6 +40,7 @@
     "contributes": [
         {
             "type": "admin-resource",
+            "label": "Structured Content Items",
             "class": "Capell\\StructuredContentLibrary\\Manifest\\StructuredContentItemResourceContribution",
             "resourceClass": "Capell\\StructuredContentLibrary\\Filament\\Resources\\StructuredContentItems\\StructuredContentItemResource",
             "group": "StructuredContentItem"
@@ -92,6 +93,9 @@
             }
         }
     ],
+    "uninstall": {
+        "dataBehaviour": "keeps"
+    },
     "database": {
         "migrations": true,
         "settings": false,
