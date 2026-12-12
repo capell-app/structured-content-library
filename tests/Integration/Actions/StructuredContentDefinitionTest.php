@@ -76,6 +76,6 @@ it('renders hydrated cached adapter output without queries or authoring internal
     expect(DB::getQueryLog())->toBe([])
         ->and($cached[0]->payload)->toBe($items[0]->payload)
         ->and($html)->toContain('Helpful support', '<cite>Alex</cite>')
-        ->not->toContain('script', 'wire:', 'data-field', 'payload.', 'site_id', 'signed', 'capell-', 'Filament');
+        ->not->toContain('script')->not->toContain('wire:')->not->toContain('data-field')->not->toContain('payload.')->not->toContain('site_id')->not->toContain('signed')->not->toContain('capell-')->not->toContain('Filament');
     DB::disableQueryLog();
 })->with([true, false]);

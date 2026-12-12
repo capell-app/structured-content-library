@@ -8,6 +8,7 @@ use Aimeos\Nestedset\NestedSetServiceProvider;
 use BladeUI\Heroicons\BladeHeroiconsServiceProvider;
 use BladeUI\Icons\BladeIconsServiceProvider;
 use Capell\Admin\Providers\AdminServiceProvider as CapellAdminServiceProvider;
+use Capell\Admin\Settings\AdminSettings;
 use Capell\Core\Actions\Install\PrepareVendorTableMigrationAction;
 use Capell\Core\Facades\CapellCore;
 use Capell\Core\Macros\BlueprintMacros;
@@ -26,6 +27,7 @@ use Filament\Notifications\NotificationsServiceProvider;
 use Filament\Schemas\SchemasServiceProvider;
 use Filament\Support\SupportServiceProvider;
 use Filament\Tables\TablesServiceProvider;
+use Filament\Widgets\WidgetsServiceProvider;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -37,6 +39,7 @@ use Livewire\LivewireServiceProvider;
 use Lorisleiva\Actions\ActionServiceProvider;
 use Orchestra\Testbench\TestCase;
 use Override;
+use ReflectionClass;
 use RuntimeException;
 use Spatie\Activitylog\ActivitylogServiceProvider;
 use Spatie\LaravelData\LaravelDataServiceProvider;
@@ -71,6 +74,9 @@ class StructuredContentLibraryTestCase extends TestCase
                 $table->id();
             });
         }
+
+        // This harness has no settings store, so the admin settings the list page reads keep their defaults.
+        $this->app->instance(AdminSettings::class, new ReflectionClass(AdminSettings::class)->newInstanceWithoutConstructor());
 
         $this->actingAs(new StructuredContentGlobalTestUser);
     }
@@ -136,6 +142,7 @@ class StructuredContentLibraryTestCase extends TestCase
             TablesServiceProvider::class,
             InfolistsServiceProvider::class,
             NotificationsServiceProvider::class,
+            WidgetsServiceProvider::class,
             FilamentServiceProvider::class,
             StructuredContentTestPanelProvider::class,
             CapellAdminServiceProvider::class,

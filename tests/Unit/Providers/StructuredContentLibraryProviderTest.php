@@ -75,10 +75,8 @@ it('declares provider classes and package metadata', function (): void {
         ->and(data_get($manifest, 'capabilities'))->toContain(
             'structured-content-library',
         )
-        ->and(data_get($manifest, 'capabilities'))->not->toContain(
-            'structured-content-section-adapter',
-            'structured-content-theme-adapter',
-        )
+        ->and(data_get($manifest, 'capabilities'))->not->toContain('structured-content-section-adapter')
+        ->not->toContain('structured-content-theme-adapter')
         ->and($manifest['description'])->toBeString()->not->toBeEmpty();
 
     assertCapellPackageDescription('structured-content-library', $manifest);

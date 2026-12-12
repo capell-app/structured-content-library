@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\Pages;
 
+use Capell\Admin\Filament\ListKit\Contracts\DeclaresListKit;
+use Capell\Admin\Filament\ListKit\ListKit;
 use Capell\StructuredContentLibrary\Actions\MergeStructuredContentReorderAction;
 use Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\StructuredContentItemResource;
 use Capell\StructuredContentLibrary\Models\StructuredContentItem;
@@ -40,6 +42,21 @@ class ListStructuredContentItems extends ListRecords
 
         $this->flushCachedTableRecords();
         $this->getTable()->callAfterReordering($changed);
+    }
+
+    #[Override]
+    public function getHeaderWidgetsColumns(): int|array
+    {
+        return 1;
+    }
+
+    #[Override]
+    protected function getHeaderWidgets(): array
+    {
+        /** @var class-string<DeclaresListKit&\Filament\Resources\Resource> $resource */
+        $resource = static::getResource();
+
+        return ListKit::headerWidgets($resource);
     }
 
     #[Override]

@@ -87,6 +87,7 @@ return [
     'content_help' => 'Fügen Sie Text, Überschriften, Links und Listen hinzu. Ihr Theme bestimmt das Design.',
     'site' => 'Website',
     'site_help' => 'Wählen Sie, wo dieser Eintrag wiederverwendet werden kann. „Alle Websites“ teilt ihn installationsweit und steht nur globalen Administratoren zur Verfügung.',
+    'all_items' => 'Alle Einträge',
     'all_sites' => 'Alle Websites',
     'create_action' => 'Strukturierten Inhalt erstellen',
     'media_image' => 'Foto oder Bild',

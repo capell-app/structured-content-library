@@ -92,7 +92,7 @@ it('offers portable formatting controls and saves editor document state through 
             $buttons = collect($field->getToolbarButtons())->flatten()->all();
 
             expect($buttons)->toContain('h2', 'h3', 'h4', 'bulletList', 'orderedList', 'link', 'bold', 'italic', 'blockquote')
-                ->not->toContain('attachFiles', 'textColor', 'alignCenter', 'h1', 'underline', 'table')
+                ->not->toContain('attachFiles')->not->toContain('textColor')->not->toContain('alignCenter')->not->toContain('h1')->not->toContain('underline')->not->toContain('table')
                 ->and($field->getFloatingToolbars())->toBe([]);
 
             return true;
@@ -125,8 +125,8 @@ it('offers portable formatting controls and saves editor document state through 
         ->and($xpath->evaluate('string(//ul/li/p/a)'))->toBe('Read the guide')
         ->and($xpath->evaluate('count(//p)'))->toBe(2.0)
         ->and($public->title)->toBe('Reopened project')
-        ->and(array_keys($public->toArray()))->not->toContain('id', 'site_id', 'site_scope_key')
-        ->and($public->content)->not->toContain('style=', 'class=', 'data-', 'wire:', '<script');
+        ->and(array_keys($public->toArray()))->not->toContain('id')->not->toContain('site_id')->not->toContain('site_scope_key')
+        ->and($public->content)->not->toContain('style=')->not->toContain('class=')->not->toContain('data-')->not->toContain('wire:')->not->toContain('<script');
 });
 
 it('rejects forged site and shared scope on create and update', function (string $target): void {
@@ -298,7 +298,7 @@ it('sanitises forged editor HTML before exposing it publicly', function (string 
     $public = BuildPublicStructuredContentItemsAction::run(StructuredContentType::Service)[0];
     $html = $public->{$field};
     expect($html)->toContain('Safe text', 'unsafe link')
-        ->not->toContain('<script', 'class=', 'style=', 'id=', 'data-editor', 'onclick', 'javascript:');
+        ->not->toContain('<script')->not->toContain('class=')->not->toContain('style=')->not->toContain('id=')->not->toContain('data-editor')->not->toContain('onclick')->not->toContain('javascript:');
 })->with(['summary', 'content']);
 
 it('rejects presentation styles forged into editor document state', function (string $field): void {

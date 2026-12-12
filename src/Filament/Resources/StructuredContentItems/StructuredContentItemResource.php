@@ -6,6 +6,10 @@ namespace Capell\StructuredContentLibrary\Filament\Resources\StructuredContentIt
 
 use BackedEnum;
 use Capell\Admin\Enums\NavigationGroupEnum;
+use Capell\Admin\Filament\ListKit\Contracts\DeclaresListKit;
+use Capell\Admin\Filament\ListKit\ListKit;
+use Capell\Admin\Filament\ListKit\ListKitChart;
+use Capell\Admin\Filament\ListKit\ListKitTile;
 use Capell\Admin\Support\SiteScope;
 use Capell\Core\Enums\MediaCollectionEnum;
 use Capell\Core\Facades\CapellCore;
@@ -62,7 +66,7 @@ use Illuminate\Database\Eloquent\SoftDeletingScope;
 use Illuminate\Validation\ValidationException;
 use Override;
 
-class StructuredContentItemResource extends Resource
+class StructuredContentItemResource extends Resource implements DeclaresListKit
 {
     protected static ?string $slug = 'structured-content-library/structured-content-items';
 
@@ -231,7 +235,7 @@ class StructuredContentItemResource extends Resource
     #[Override]
     public static function table(Table $table): Table
     {
-        return $table
+        return ListKit::collapsibleFilters($table)
             ->emptyStateHeading(__('capell-structured-content-library::admin.empty_heading'))
             ->emptyStateDescription(__('capell-structured-content-library::admin.empty_description'))
             ->columns([
@@ -303,6 +307,38 @@ class StructuredContentItemResource extends Resource
                 InvalidateStructuredContentOrderAction::run($order);
             })
             ->defaultSort('sort_order');
+    }
+
+    /**
+     * The items the list shows: deleted items stay hidden until the trashed filter is used.
+     *
+     * @return Builder<StructuredContentItem>
+     */
+    #[Override]
+    public static function listKitQuery(): Builder
+    {
+        /** @var Builder<StructuredContentItem> */
+        return static::getEloquentQuery()
+            ->setEagerLoads([])
+            ->whereNull((new StructuredContentItem)->qualifyColumn('deleted_at'));
+    }
+
+    #[Override]
+    public static function listKitTiles(): array
+    {
+        return [
+            ListKitTile::make('all')
+                ->label(__('capell-structured-content-library::admin.all_items'))
+                ->icon('heroicon-o-rectangle-stack'),
+            self::statusTile(StructuredContentStatus::Published, 'heroicon-o-check-circle', 'success'),
+            self::statusTile(StructuredContentStatus::Draft, 'heroicon-o-pencil-square', 'info'),
+        ];
+    }
+
+    #[Override]
+    public static function listKitChart(): ?ListKitChart
+    {
+        return null;
     }
 
     #[Override]
@@ -402,6 +438,17 @@ class StructuredContentItemResource extends Resource
                     }
                 },
             ]);
+    }
+
+    /** A tile counting the items with one status; clicking it applies the same status filter. */
+    private static function statusTile(StructuredContentStatus $status, string $icon, string $color): ListKitTile
+    {
+        return ListKitTile::make($status->value)
+            ->label($status->getLabel())
+            ->icon($icon)
+            ->color($color)
+            ->query(fn (Builder $query): Builder => $query->where($query->qualifyColumn('status'), $status->value))
+            ->filters(['status' => ['value' => $status->value]]);
     }
 
     /** @return array<int, string> */
