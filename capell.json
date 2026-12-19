@@ -18,7 +18,7 @@
     "dependencies": {
         "requires": ["capell-app/admin", "capell-app/core"],
         "supports": [
-            "capell-app/content-sections",
+            "capell-app/layout-builder",
             "capell-app/publishing-studio",
             "capell-app/theme-foundation"
         ],
@@ -56,7 +56,7 @@
             "adapter": "content-sections",
             "actionClass": "Capell\\StructuredContentLibrary\\Actions\\BuildStructuredContentSectionsAction",
             "outputDataClass": "Capell\\StructuredContentLibrary\\Data\\StructuredContentSectionData",
-            "consumerPackages": ["capell-app/content-sections"],
+            "consumerPackages": ["capell-app/layout-builder"],
             "publicOutputSafety": "Returns hydrated public DTOs only; no public route, Blade query, editor marker, model id, field path, signed URL, or package identifier is emitted."
         },
         {

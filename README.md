@@ -88,6 +88,6 @@ Read [CHANGELOG.md](CHANGELOG.md) before upgrading.
 - [Capell content language plan](../../docs/CONTENT_LANGUAGE_PLAN.md)
 - [Capell documentation design system](../../docs/DESIGN_SYSTEM.md)
 - [Capell and package ERD notes](../../docs/erd/capell-and-package-erds.md)
-- Related packages: [Content Sections](../content-sections/README.md), [Publishing Studio](../publishing-studio/README.md), [Foundation Theme](../theme-foundation/README.md).
+- Related packages: [Layout Builder](../layout-builder/README.md), [Publishing Studio](../publishing-studio/README.md), [Foundation Theme](../theme-foundation/README.md).
 
 <!-- prettier-ignore-end -->

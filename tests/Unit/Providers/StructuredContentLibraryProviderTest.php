@@ -55,7 +55,7 @@ it('declares provider classes and package metadata', function (): void {
             'adapter' => 'content-sections',
             'actionClass' => BuildStructuredContentSectionsAction::class,
             'outputDataClass' => StructuredContentSectionData::class,
-            'consumerPackages' => ['capell-app/content-sections'],
+            'consumerPackages' => ['capell-app/layout-builder'],
             'publicOutputSafety' => 'Returns hydrated public DTOs only; no public route, Blade query, editor marker, model id, field path, signed URL, or package identifier is emitted.',
         ])
         ->and(data_get($manifest, 'contributes'))->toContain([

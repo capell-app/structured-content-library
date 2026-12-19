@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "ef86d8c36a0a0b3b7ee5eb549301fe05504b23da",
+                "commit": "f4496ed834caaa730118316f193a9933be650f64",
                 "providers": {
                     "Providers/MigrationMetadataServiceProvider.php": "9e721b99974669ed1de7d43b2e4e533b00af27fda48cccfd7d4ac59f855e9e42",
                     "Providers/StructuredContentLibraryServiceProvider.php": "5f40592da382bd28547a40b170666b43eb7131b164875c68d49513bbc28bd6c8"
@@ -141,7 +141,11 @@
                     ],
                     "eloquent.deleted: Capell\\Core\\Models\\Translation": [
                         {
-                            "after": null,
+                            "after": [
+                                "<package:layout-builder>/src/ContentSections/Providers/ContentSectionsServiceProvider.php",
+                                "static Capell\\ContentSections\\Providers\\ContentSectionsServiceProvider(Capell\\Core\\Models\\Translation $translation):void",
+                                []
+                            ],
                             "before": "Capell\\Core\\Listeners\\PageTranslationDeletedListener",
                             "entry": "Capell\\StructuredContentLibrary\\Observers\\StructuredContentRelatedRecordObserver@deleted"
                         }
@@ -155,7 +159,11 @@
                     ],
                     "eloquent.restored: Capell\\Core\\Models\\Media": [
                         {
-                            "after": null,
+                            "after": [
+                                "<package:layout-builder>/src/ContentSections/Providers/ContentSectionsServiceProvider.php",
+                                "static Capell\\ContentSections\\Providers\\ContentSectionsServiceProvider(Capell\\Core\\Models\\Media $media):void",
+                                []
+                            ],
                             "before": "Capell\\Frontend\\Support\\Cache\\FrontendCacheInvalidationObserver@restored",
                             "entry": "Capell\\StructuredContentLibrary\\Observers\\StructuredContentRelatedRecordObserver@restored"
                         }
@@ -182,14 +190,22 @@
                     ],
                     "eloquent.saved: Capell\\Core\\Models\\Media": [
                         {
-                            "after": null,
+                            "after": [
+                                "<package:layout-builder>/src/ContentSections/Providers/ContentSectionsServiceProvider.php",
+                                "static Capell\\ContentSections\\Providers\\ContentSectionsServiceProvider(Capell\\Core\\Models\\Media $media):void",
+                                []
+                            ],
                             "before": "Capell\\Frontend\\Support\\Cache\\FrontendCacheInvalidationObserver@saved",
                             "entry": "Capell\\StructuredContentLibrary\\Observers\\StructuredContentRelatedRecordObserver@saved"
                         }
                     ],
                     "eloquent.saved: Capell\\Core\\Models\\Translation": [
                         {
-                            "after": null,
+                            "after": [
+                                "<package:layout-builder>/src/ContentSections/Providers/ContentSectionsServiceProvider.php",
+                                "static Capell\\ContentSections\\Providers\\ContentSectionsServiceProvider(Capell\\Core\\Models\\Translation $translation):void",
+                                []
+                            ],
                             "before": "Capell\\Core\\Listeners\\PageTranslationSavedListener",
                             "entry": "Capell\\StructuredContentLibrary\\Observers\\StructuredContentRelatedRecordObserver@saved"
                         }

@@ -8,7 +8,7 @@
     "fixtureCommands": ["capell:structured-content-library-screenshot-fixture"],
     "composerRequires": [
         "capell-app/structured-content-library",
-        "capell-app/content-sections",
+        "capell-app/layout-builder",
         "capell-app/theme-foundation"
     ],
     "entries": [
