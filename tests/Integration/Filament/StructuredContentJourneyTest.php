@@ -123,7 +123,7 @@ it('validates the common title and renders both empty and populated lists', func
     Livewire::test(ListStructuredContentItems::class)
         ->assertSuccessful()
         ->assertSee('Your reusable content starts here')
-        ->assertSee('Create structured content');
+        ->assertSee('Create reusable content');
 
     Livewire::test(CreateStructuredContentItem::class)
         ->set('data.type', 'service')

@@ -7,7 +7,7 @@
         ]
     },
     {
-        "claim": "Structured Content Items sits in the Website group of the admin menu and holds nine kinds of record, such as testimonials, FAQs, team members and locations.",
+        "claim": "Reusable content, listed on the Settings screen, holds nine kinds of record, such as testimonials, FAQs, team members and locations.",
         "evidence": [
             "src/Filament/Resources/StructuredContentItems/StructuredContentItemResource.php",
             "src/Enums/StructuredContentType.php"

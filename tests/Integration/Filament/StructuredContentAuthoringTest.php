@@ -13,6 +13,7 @@ use Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\Pa
 use Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\Pages\EditStructuredContentItem;
 use Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\Pages\ListStructuredContentItems;
 use Capell\StructuredContentLibrary\Models\StructuredContentItem;
+use Capell\StructuredContentLibrary\Support\RichEditor\PortableRichEditor;
 use Capell\StructuredContentLibrary\Tests\Fixtures\StructuredContentGlobalTestUser;
 use Capell\StructuredContentLibrary\Tests\StructuredContentLibraryTestCase;
 use Dom\Element;
@@ -823,3 +824,20 @@ function structured_content_authoring_test_int(mixed $value): int
 {
     return is_numeric($value) ? (int) $value : 0;
 }
+
+it('escapes the other attributes beside one that holds the number zero', function (): void {
+    Livewire::test(CreateStructuredContentItem::class)->set('data.type', 'case_study')
+        ->assertFormFieldExists('content', function (Field $field): bool {
+            $this->assertInstanceOf(PortableRichEditor::class, $field);
+            $editor = $field->getTipTapEditor()->setContent('<h2 title="zero" lang="&quot;&gt;&lt;img src=x&gt;">Heading</h2>');
+            $document = json_decode(str_replace('"zero"', '0', json_encode($editor->getDocument(), JSON_THROW_ON_ERROR), $changed), true, flags: JSON_THROW_ON_ERROR);
+            $dom = HTMLDocument::createFromString($editor->setContent($document)->getHTML(), LIBXML_NOERROR, 'UTF-8');
+
+            expect($changed)->toBe(1)
+                ->and($dom->querySelector('img'))->toBeNull()
+                ->and($dom->querySelector('h2')?->getAttribute('lang'))->toBe('"><img src=x>')
+                ->and($dom->querySelector('h2')?->getAttribute('title'))->toBe('0');
+
+            return true;
+        });
+});

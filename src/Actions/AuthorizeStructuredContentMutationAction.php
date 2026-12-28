@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Capell\StructuredContentLibrary\Actions;
 
 use Capell\Admin\Support\SiteScope;
+use Capell\Core\Contracts\Permissions\UserAccess;
 use Capell\StructuredContentLibrary\Models\StructuredContentItem;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Foundation\Auth\User;
@@ -41,10 +42,10 @@ final class AuthorizeStructuredContentMutationAction
             return true;
         }
 
-        if ($siteId === null || ! method_exists($actor, 'getAssignedSiteIds')) {
+        if ($siteId === null) {
             return false;
         }
 
-        return $actor->getAssignedSiteIds()->contains($siteId);
+        return resolve(UserAccess::class)->assignedSiteIds($actor)->contains($siteId);
     }
 }

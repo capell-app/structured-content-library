@@ -2,7 +2,7 @@
 
 <!-- prettier-ignore-start -->
 
-Your editors can keep content that turns up on several pages, such as a testimonial or a team profile, as a single record and edit it once. Structured Content Items sits in the Website group of the admin menu and holds nine kinds of record, such as testimonials, FAQs, team members and locations. Each kind has its own fields.
+Your editors can keep content that turns up on several pages, such as a testimonial or a team profile, as a single record and edit it once. Reusable content, listed on the Settings screen, holds nine kinds of record, such as testimonials, FAQs, team members and locations. Each kind has its own fields.
 
 Records show on a page once a developer has added them to your theme or a section. A record can carry a translation for each site language, and records with a picture or logo show it with its alt text.
 
@@ -16,7 +16,7 @@ Each item can hold a translation per site language: a title, summary, body and p
 
 ## Where to manage it
 
-Go to **Website > Structured Content Items**. The list shows title, type, Site, status, publication date, and sort order. Search by title, filter by type/status/trash state, and review items in their intended order. Global administrators can drag items to reorder the mixed Site/global list; Site editors can set Sort order in an authorised item's Advanced section.
+Go to **Settings > Reusable content**. The list shows title, type, Site, status, publication date, and sort order. Search by title, filter by type/status/trash state, and review items in their intended order. Global administrators can drag items to reorder the mixed Site/global list; Site editors can set Sort order in an authorised item's Advanced section.
 
 Choose **Site** to control where an item can be reused. Site editors see only their assigned Sites, with the first available Site selected initially. Global administrators can choose any Site or explicitly select **All sites** to share the item across the installation. Existing items retain their saved scope when reopened. Site-specific items are returned alongside global items only for that Site. The same slug can therefore exist in different Site scopes, but global and site-specific records are not automatically treated as overrides.
 
@@ -24,7 +24,7 @@ The admin list includes items assigned to the actor's Sites and global items; gl
 
 ## Create and publish an item
 
-1. Select **Create structured content**.
+1. Select **Create reusable content**.
 2. Answer **What are you adding?** using one of the nine type cards. Each explains its purpose with an example.
 3. Add the required **Title**, choose **Status** (initially **Draft**) and confirm **Site**. Global administrators must choose a Site or **All sites** before saving.
 4. Complete the named type-specific group, then optional summary and content using the formatting controls for headings, lists, links, emphasis, quotes and code. Payload fields remain optional, including for title-only drafts.

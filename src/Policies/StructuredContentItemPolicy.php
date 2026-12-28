@@ -6,6 +6,7 @@ namespace Capell\StructuredContentLibrary\Policies;
 
 use Capell\Admin\Policies\Concerns\ResolvesShieldPermission;
 use Capell\Admin\Support\SiteScope;
+use Capell\Core\Contracts\Permissions\UserAccess;
 use Capell\StructuredContentLibrary\Models\StructuredContentItem;
 use Illuminate\Foundation\Auth\User;
 use Throwable;
@@ -96,7 +97,7 @@ final class StructuredContentItemPolicy
         }
 
         try {
-            return $user->checkPermissionTo(self::permission($ability, 'StructuredContentItem'));
+            return resolve(UserAccess::class)->hasPermission($user, self::permission($ability, 'StructuredContentItem'));
         } catch (Throwable) {
             return false;
         }
@@ -110,7 +111,7 @@ final class StructuredContentItemPolicy
             return true;
         }
 
-        return $user->getAssignedSiteIds()->contains((int) $siteId);
+        return resolve(UserAccess::class)->assignedSiteIds($user)->contains((int) $siteId);
     }
 
     private function canMutateRecordSite(User $user, StructuredContentItem $record): bool

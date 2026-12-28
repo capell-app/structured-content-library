@@ -54,7 +54,17 @@ final class PortableRichEditorStateCast extends RichEditorStateCast
             }
         }
 
-        return parent::get($state);
+        $html = parent::get($state);
+
+        if (! is_string($html) || $html === '') {
+            return $html;
+        }
+
+        // Filament 5.12.7 serializes the document itself, past our editor, and so loses empty attributes such as
+        // hidden and repeated formatting. Take the HTML from our editor whichever version is installed.
+        return $this->richEditor->getTipTapEditor()
+            ->setContent(parent::set($state))
+            ->getHTML();
     }
 
     // No #[Override]: the parent hook exists up to Filament 5.10.2 and was removed in 5.10.3,

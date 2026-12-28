@@ -5,7 +5,7 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "f4496ed834caaa730118316f193a9933be650f64",
+                "commit": "2329e0226cd6b0fd25bf3a7d3e8dbdbad8fe31e0",
                 "providers": {
                     "Providers/MigrationMetadataServiceProvider.php": "9e721b99974669ed1de7d43b2e4e533b00af27fda48cccfd7d4ac59f855e9e42",
                     "Providers/StructuredContentLibraryServiceProvider.php": "5f40592da382bd28547a40b170666b43eb7131b164875c68d49513bbc28bd6c8"
@@ -103,6 +103,13 @@
                     ],
                     "eloquent.restored: Capell\\StructuredContentLibrary\\Models\\StructuredContentItem": [
                         "Capell\\StructuredContentLibrary\\Observers\\StructuredContentPublicOutputObserver@restored"
+                    ],
+                    "eloquent.restoring: Capell\\StructuredContentLibrary\\Models\\StructuredContentItem": [
+                        [
+                            "<package:core>/src/Concerns/HasCapellMedia.php",
+                            "static Capell\\StructuredContentLibrary\\Models\\StructuredContentItem(Illuminate\\Database\\Eloquent\\Model $owner):void",
+                            []
+                        ]
                     ],
                     "eloquent.saved: Capell\\Core\\Models\\Language": [
                         "Capell\\StructuredContentLibrary\\Observers\\StructuredContentRelatedRecordObserver@saved"

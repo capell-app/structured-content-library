@@ -25,12 +25,15 @@ final class PortableTipTapEditor extends Editor
         $document = $this->getDocument();
         $token = 'capell-empty-attribute-' . bin2hex(random_bytes(16));
 
-        if (! $this->markEmptyAttributes($document, $token)) {
-            return parent::getHTML();
+        $marked = $this->markEmptyAttributes($document, $token);
+
+        // Use a temporary document so browser state keeps the actual attribute values.
+        $html = new Editor($this->configuration)->setContent($document)->getHTML();
+
+        if (! $marked) {
+            return $html;
         }
 
-        // Use a temporary document so browser state keeps the actual empty attribute values.
-        $html = new Editor($this->configuration)->setContent($document)->getHTML();
         $dom = HTMLDocument::createFromString($html, LIBXML_NOERROR, 'UTF-8');
         foreach ($dom->getElementsByTagName('*') as $element) {
             foreach ($element->attributes as $attribute) {
@@ -57,11 +60,16 @@ final class PortableTipTapEditor extends Editor
                 if ($value === '') {
                     $value = $token;
                     $marked = true;
+                } elseif ($value === 0 || $value === 0.0) {
+                    // TipTap reads the number 0 as the place for content and then leaves the other attributes unescaped.
+                    $value = '0';
                 } elseif (is_array($value)) {
                     foreach ($value as &$attribute) {
                         if ($attribute === '') {
                             $attribute = $token;
                             $marked = true;
+                        } elseif ($attribute === 0 || $attribute === 0.0) {
+                            $attribute = '0';
                         }
                     }
 

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Capell\Admin\Contracts\Media\AdminMediaFieldFactory;
 use Capell\Core\Enums\MediaCollectionEnum;
 use Capell\Core\Models\Media;
 use Capell\Core\Support\TableName;
@@ -10,8 +11,10 @@ use Capell\StructuredContentLibrary\Data\PublicStructuredContentMediaData;
 use Capell\StructuredContentLibrary\Data\StructuredContentDefinitionData;
 use Capell\StructuredContentLibrary\Data\StructuredContentPayloadData;
 use Capell\StructuredContentLibrary\Enums\StructuredContentType;
+use Capell\StructuredContentLibrary\Filament\Components\StructuredContentMediaUpload;
 use Capell\StructuredContentLibrary\Models\StructuredContentItem;
 use Capell\StructuredContentLibrary\Tests\StructuredContentLibraryTestCase;
+use Filament\Forms\Components\TextInput;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 use Spatie\MediaLibrary\MediaCollections\MediaCollection;
@@ -146,3 +149,17 @@ function structured_content_media_test_int(mixed $value): int
 {
     return is_numeric($value) ? (int) $value : 0;
 }
+
+it('limits a picture to the site upload size when another media field replaced the standard one', function (): void {
+    config()->set('files.max_upload_mb', 2);
+    app()->bind(AdminMediaFieldFactory::class, static fn (): AdminMediaFieldFactory => new class implements AdminMediaFieldFactory
+    {
+        public function make(string $name): TextInput
+        {
+            return TextInput::make($name);
+        }
+    });
+
+    // Filament counts in kilobytes: 2 MB is 2048.
+    expect(StructuredContentMediaUpload::make(MediaCollectionEnum::Image)->getMaxSize())->toBe(2048);
+});

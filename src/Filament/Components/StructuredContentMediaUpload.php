@@ -25,7 +25,7 @@ final class StructuredContentMediaUpload
         // to a plain Spatie upload if another media backend replaced it.
         if (! $field instanceof SpatieMediaLibraryFileUpload) {
             $field = SpatieMediaLibraryFileUpload::make('media_' . $collection->value)
-                ->maxSize(GetMaxUploadSizeInBytes::run());
+                ->maxSize((int) floor(GetMaxUploadSizeInBytes::run() / 1024));
         }
 
         return $field

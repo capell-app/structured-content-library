@@ -1,4 +1,4 @@
-Your editors can keep content that turns up on several pages, such as a testimonial or a team profile, as a single record and edit it once. Structured Content Items sits in the Website group of the admin menu and holds nine kinds of record, such as testimonials, FAQs, team members and locations. Each kind has its own fields.
+Your editors can keep content that turns up on several pages, such as a testimonial or a team profile, as a single record and edit it once. Reusable content, listed on the Settings screen, holds nine kinds of record, such as testimonials, FAQs, team members and locations. Each kind has its own fields.
 
 Records show on a page once a developer has added them to your theme or a section. A record can carry a translation for each site language, and records with a picture or logo show it with its alt text.
 
