@@ -107,6 +107,7 @@ it('declares the marketplace screenshot contract without promoting mock captures
         ->all();
 
     expect($manifestPaths)->toBe([
+        'docs/screenshots/structured-content-library-close-up.webp',
         'docs/assets/marketplace/listing-structured-content-list.png',
         'docs/assets/marketplace/listing-structured-content-form.png',
         'docs/assets/marketplace/listing-structured-content-theme-rendering.png',
@@ -150,6 +151,7 @@ it('declares the marketplace screenshot contract without promoting mock captures
         'structured-content-type-variation',
         'structured-content-empty-state',
         'structured-content-library-admin-sidebar-menu-open',
+        'structured-content-library-close-up',
     ]);
 });
 

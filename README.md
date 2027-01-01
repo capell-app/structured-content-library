@@ -4,13 +4,13 @@
 
 Your editors can keep content that turns up on several pages, such as a testimonial or a team profile, as a single record and edit it once. Reusable content, listed on the Settings screen, holds nine kinds of record, such as testimonials, FAQs, team members and locations. Each kind has its own fields.
 
-Records show on a page once a developer has added them to your theme or a section. A record can carry a translation for each site language, and records with a picture or logo show it with its alt text.
+With Layout Builder installed, **Show on a page** puts all published records of one kind on a page you choose. Without it, or for a design of your own, a developer adds them to your theme. A record can carry a translation for each site language, and records with a picture or logo show it with its alt text.
 
 Every record starts as a draft. Publish it now, or publish it with a later date and it becomes available from then. Give it an end date and it leaves the site at that moment. Each published change is kept in the revision history when Publishing Studio is installed, and you can restore an earlier version. A record belongs to one site or to all of them. Global administrators change shared records, while an editor limited to one site changes only that site's. Drafts and archived records never reach the site, and the Preview saved content button shows you the saved values.
 
 - **Price and availability:** Check current availability and price on the [Capell Marketplace listing](https://capell.app/marketplace/extensions/structured-content-library).
 - **Licence:** Published under MIT in `composer.json`.
-- **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.100`, `capell-app/core ^1.0.100`, `filament/forms ^5.12.1`, `filament/support ^5.12.1`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-data ^4.5`, `spatie/laravel-package-tools ^1.14.1`, `ueberdosis/tiptap-php ^2.2`.
+- **Requires:** `PHP ^8.4`, `capell-app/admin ^1.0.101`, `capell-app/core ^1.0.101`, `filament/forms ^5.12.1`, `filament/support ^5.12.1`, `lorisleiva/laravel-actions ^2.8`, `spatie/laravel-data ^4.5`, `spatie/laravel-package-tools ^1.14.1`, `ueberdosis/tiptap-php ^2.2`.
 - **Install:** `composer require capell-app/structured-content-library:@beta`.
 
 ## Quick Start
@@ -29,7 +29,7 @@ Typed data and adapter contributions provide a package boundary for public recor
 
 ## Limits And Pitfalls
 
-- Install the required Capell packages at the versions in `composer.json`: `capell-app/admin ^1.0.100`, `capell-app/core ^1.0.100`.
+- Install the required Capell packages at the versions in `composer.json`: `capell-app/admin ^1.0.101`, `capell-app/core ^1.0.101`.
 - Run migrations before opening package resources or public routes.
 - Keep the host Laravel scheduler running so package-registered schedules can execute: `structured-content-library:invalidate-due-caches (everyMinute; package registered)`.
 - Custom write integrations must preserve invalidation for `structured-content-library` cache tags.
@@ -47,13 +47,14 @@ Typed data and adapter contributions provide a package boundary for public recor
 - Structured content type variation (admin).
 - Structured content empty state (admin).
 - Structured content item list with admin sidebar menu open (admin).
+- Close-up of the content list (admin).
 
 ## Install Impact
 
 - Required packages: `capell-app/admin`, `capell-app/core`.
 - Admin navigation: declares `admin-resource: StructuredContentItemResourceContribution`; each Filament page or resource controls its own navigation visibility.
-- Admin/editor extensions: none declared.
-- Permissions: `ViewAny:StructuredContentItem`, `View:StructuredContentItem`, `Create:StructuredContentItem`, `Update:StructuredContentItem`, `Delete:StructuredContentItem`; access also governed by package policies: `StructuredContentItemPolicy`.
+- Admin/editor extensions: `configurator: StructuredContentConfiguratorsContribution`.
+- Permissions: `ViewAny:StructuredContentItem`, `View:StructuredContentItem`, `Create:StructuredContentItem`, `Update:StructuredContentItem`, `Delete:StructuredContentItem`, `DeleteAny:StructuredContentItem`, `Restore:StructuredContentItem`, `RestoreAny:StructuredContentItem`, `ForceDelete:StructuredContentItem`, `ForceDeleteAny:StructuredContentItem`; access also governed by package policies: `StructuredContentItemPolicy`.
 - Public routes: none declared.
 - Database changes: package migrations are declared.
 - Config: `config/capell-structured-content-library.php`.

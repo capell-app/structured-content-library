@@ -5,10 +5,10 @@
         "default": {
             "source": {
                 "ref": "HEAD",
-                "commit": "2329e0226cd6b0fd25bf3a7d3e8dbdbad8fe31e0",
+                "commit": "c7a63b8b4c5e91ed5d74e2e2907742d21e2e3532",
                 "providers": {
                     "Providers/MigrationMetadataServiceProvider.php": "9e721b99974669ed1de7d43b2e4e533b00af27fda48cccfd7d4ac59f855e9e42",
-                    "Providers/StructuredContentLibraryServiceProvider.php": "5f40592da382bd28547a40b170666b43eb7131b164875c68d49513bbc28bd6c8"
+                    "Providers/StructuredContentLibraryServiceProvider.php": "4b6fcc045d479a4fee55e4a370c94671308d4ad18fd0f20a04a228e04d85c516"
                 },
                 "configure": null
             },
@@ -26,6 +26,18 @@
                             "tag": null,
                             "type": "resource"
                         }
+                    ],
+                    [
+                        "Capell\\Admin\\Data\\AdminSurfaceContributionData",
+                        {
+                            "class": "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidgetConfigurator",
+                            "group": "Widgets",
+                            "key": "configurator:Widgets:StructuredContent",
+                            "name": "StructuredContent",
+                            "position": null,
+                            "tag": null,
+                            "type": "configurator"
+                        }
                     ]
                 ],
                 "assets": [
@@ -36,6 +48,22 @@
                         "<package>/src/Providers/../../resources/js/portable-list-semantics.js"
                     ]
                 ],
+                "bindings": {
+                    "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidgetItems": {
+                        "concrete": [
+                            "<vendor>/laravel/framework/src/Illuminate/Container/Container.php",
+                            "Illuminate\\Container\\Container( $container,  $parameters): bound=Illuminate\\Foundation\\Application",
+                            {
+                                "abstract": "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidgetItems",
+                                "concrete": "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidgetItems"
+                            }
+                        ],
+                        "shared": true
+                    }
+                },
+                "blade": {
+                    "capell-structured-content-library::widget.items": "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidget"
+                },
                 "commands": {
                     "capell:structured-content-library-screenshot-fixture": "Capell\\StructuredContentLibrary\\Console\\Commands\\SeedStructuredContentScreenshotFixtureCommand",
                     "structured-content-library:invalidate-due-caches": "Capell\\StructuredContentLibrary\\Console\\Commands\\InvalidateDueScheduledStructuredContentCachesCommand"
@@ -141,7 +169,7 @@
                     ],
                     "eloquent.deleted: Capell\\Core\\Models\\Media": [
                         {
-                            "after": "Capell\\Core\\Observers\\MediaPropertyReferenceObserver@deleted",
+                            "after": "Capell\\Core\\Observers\\VideoPosterObserver@deleted",
                             "before": "Spatie\\MediaLibrary\\MediaCollections\\Models\\Observers\\MediaObserver@deleted",
                             "entry": "Capell\\StructuredContentLibrary\\Observers\\StructuredContentRelatedRecordObserver@deleted"
                         }
@@ -260,6 +288,30 @@
                         "Capell\\Core\\Support\\Cache\\CacheDependencyRegistry",
                         "frontend",
                         "context"
+                    ],
+                    [
+                        "content-widget",
+                        "renderable:layout-widget:capell-structured-content-library::widget.items",
+                        "Capell\\Core\\Data\\RenderableDefinitionData",
+                        "Capell\\Core\\Support\\Renderables\\RenderableRegistry",
+                        "runtime",
+                        "context"
+                    ],
+                    [
+                        "content-widget",
+                        "component:Widget:StructuredContent",
+                        "capell-structured-content-library::widget.items",
+                        "Capell\\Core\\Support\\CapellCoreManager",
+                        "runtime",
+                        "context"
+                    ],
+                    [
+                        "configurator",
+                        "configurator:Widgets:StructuredContent",
+                        "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidgetConfigurator",
+                        "Capell\\Admin\\Support\\CapellAdminManager",
+                        "admin",
+                        "context"
                     ]
                 ],
                 "receipts": {
@@ -277,6 +329,25 @@
                             "Capell\\StructuredContentLibrary\\Models\\StructuredContentItem"
                         ]
                     ],
+                    "configurator": [
+                        [
+                            "configurator",
+                            "configurator:Widgets:StructuredContent",
+                            "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidgetConfigurator"
+                        ]
+                    ],
+                    "content-widget": [
+                        [
+                            "content-widget",
+                            "renderable:layout-widget:capell-structured-content-library::widget.items",
+                            "Capell\\Core\\Data\\RenderableDefinitionData"
+                        ],
+                        [
+                            "content-widget",
+                            "component:Widget:StructuredContent",
+                            "capell-structured-content-library::widget.items"
+                        ]
+                    ],
                     "model": [
                         [
                             "model",
@@ -288,6 +359,20 @@
                 "registries": {
                     "Capell\\Admin\\Support\\AdminSurfaceContributionRegistry": {
                         "contributions": {
+                            "configurator": {
+                                "configurator:Widgets:StructuredContent": [
+                                    "Capell\\Admin\\Data\\AdminSurfaceContributionData",
+                                    {
+                                        "class": "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidgetConfigurator",
+                                        "group": "Widgets",
+                                        "key": "configurator:Widgets:StructuredContent",
+                                        "name": "StructuredContent",
+                                        "position": null,
+                                        "tag": null,
+                                        "type": "configurator"
+                                    }
+                                ]
+                            },
                             "resource": {
                                 "resource:StructuredContentItem:default": [
                                     "Capell\\Admin\\Data\\AdminSurfaceContributionData",
@@ -317,6 +402,27 @@
                     "Capell\\Core\\Support\\CapellCoreManager": {
                         "models": {
                             "StructuredContentItem": "Capell\\StructuredContentLibrary\\Models\\StructuredContentItem"
+                        },
+                        "vendorAssets": {
+                            "tailwind_source": [
+                                [
+                                    "Capell\\Core\\Data\\VendorAssetData",
+                                    {
+                                        "condition": null,
+                                        "packageName": "capell-app/structured-content-library",
+                                        "secondaryValue": null,
+                                        "type": "tailwind_source",
+                                        "value": "resources/views/components/**/*.blade.php"
+                                    }
+                                ]
+                            ]
+                        }
+                    },
+                    "Capell\\Core\\Support\\Components\\ComponentRegistry": {
+                        "components": {
+                            "Widget": {
+                                "StructuredContent": "capell-structured-content-library::widget.items"
+                            }
                         }
                     },
                     "Capell\\Core\\Support\\Migration\\MigrationRootRegistry": {
@@ -330,8 +436,83 @@
                                 }
                             ]
                         }
+                    },
+                    "Capell\\Core\\Support\\Renderables\\RenderableRegistry": {
+                        "definitions": {
+                            "layout-widget": {
+                                "capell-structured-content-library::widget.items": [
+                                    "Capell\\Core\\Data\\RenderableDefinitionData",
+                                    {
+                                        "adminPreview": null,
+                                        "assetComponent": null,
+                                        "blade": "capell-structured-content-library::widget.items",
+                                        "contribution": null,
+                                        "key": "capell-structured-content-library::widget.items",
+                                        "livewire": null,
+                                        "type": "layout-widget",
+                                        "viewDataResolver": null
+                                    }
+                                ]
+                            }
+                        }
+                    },
+                    "Capell\\LayoutBuilder\\Support\\Widgets\\WidgetPickerCopyRegistry": {
+                        "copy": {
+                            "capell-structured-content-library::widget.items": {
+                                "description": [
+                                    "<package:layout-builder>/src/Support/Widgets/WidgetPickerCopyRegistry.php",
+                                    "static Capell\\LayoutBuilder\\Support\\Widgets\\WidgetPickerCopyRegistry():string",
+                                    {
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "generated": null,
+                                "icon": "heroicon-o-rectangle-stack",
+                                "name": [
+                                    "<package:layout-builder>/src/Support/Widgets/WidgetPickerCopyRegistry.php",
+                                    "static Capell\\LayoutBuilder\\Support\\Widgets\\WidgetPickerCopyRegistry():string",
+                                    {
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ],
+                                "source": "automatic",
+                                "words": [
+                                    "<package:layout-builder>/src/Support/Widgets/WidgetPickerCopyRegistry.php",
+                                    "static Capell\\LayoutBuilder\\Support\\Widgets\\WidgetPickerCopyRegistry():string",
+                                    {
+                                        "line": {
+                                            "object": "Closure"
+                                        }
+                                    }
+                                ]
+                            }
+                        },
+                        "drawn": {
+                            "capell-structured-content-library::widget.items": [
+                                "words"
+                            ]
+                        }
                     }
                 },
+                "renderables": [
+                    [
+                        "Capell\\Core\\Data\\RenderableDefinitionData",
+                        {
+                            "adminPreview": null,
+                            "assetComponent": null,
+                            "blade": "capell-structured-content-library::widget.items",
+                            "contribution": null,
+                            "key": "capell-structured-content-library::widget.items",
+                            "livewire": null,
+                            "type": "layout-widget",
+                            "viewDataResolver": null
+                        }
+                    ]
+                ],
                 "schedule": [
                     [
                         "'<php>' 'artisan' structured-content-library:invalidate-due-caches",
@@ -339,6 +520,28 @@
                         null,
                         true,
                         null
+                    ]
+                ],
+                "tagged-consumers": {
+                    "capell.layout_builder.public_layout_widget_availability": [
+                        "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidgetItems"
+                    ]
+                },
+                "tags": {
+                    "capell.layout_builder.public_layout_widget_availability": [
+                        "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidgetItems"
+                    ]
+                },
+                "vendor-assets": [
+                    [
+                        "Capell\\Core\\Data\\VendorAssetData",
+                        {
+                            "condition": null,
+                            "packageName": "capell-app/structured-content-library",
+                            "secondaryValue": null,
+                            "type": "tailwind_source",
+                            "value": "resources/views/components/**/*.blade.php"
+                        }
                     ]
                 ],
                 "views": {

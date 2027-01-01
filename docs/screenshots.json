@@ -142,6 +142,48 @@
                     "selector": ".fi-sidebar.fi-sidebar-open"
                 }
             ]
+        },
+        {
+            "id": "structured-content-library-close-up",
+            "title": "Close-up of the content list.",
+            "package": "structured-content-library",
+            "surface": "admin",
+            "targetType": "admin-surface",
+            "target": "/screenshot-fixtures/listing/structured-content-library",
+            "url": "/screenshot-fixtures/listing/structured-content-library",
+            "required": true,
+            "fixtureKind": "installed-app-disposable-seed",
+            "scenario": "admin-index",
+            "waitFor": ".fi-ta-row",
+            "requiredViewport": {
+                "width": 640,
+                "height": 1000
+            },
+            "colorSchemes": ["light"],
+            "closeUp": {
+                "selector": ".fi-ta",
+                "width": 640,
+                "frame": {
+                    "ground": "sky",
+                    "part": {
+                        "x": 17,
+                        "y": 84,
+                        "width": 611,
+                        "height": 276
+                    },
+                    "focus": {
+                        "x": 24,
+                        "y": 194,
+                        "width": 602,
+                        "height": 52
+                    },
+                    "fade": ["bottom"],
+                    "zoom": 1.08
+                }
+            },
+            "useCase": "Someone choosing an extension sees the content list, large enough to read on a phone.",
+            "notes": "Leads the Marketplace gallery. The frame's part and focus are CSS pixels of the capture: look at the picture after a change to the screen.",
+            "screenshotPath": "packages/structured-content-library/docs/screenshots/structured-content-library-close-up.webp"
         }
     ]
 }

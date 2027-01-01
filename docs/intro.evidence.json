@@ -21,8 +21,12 @@
         ]
     },
     {
-        "claim": "Records show on a page once a developer has added them to your theme or a section.",
+        "claim": "With Layout Builder installed, Show on a page puts all published records of one kind on a chosen page. Without it, a developer adds them to a theme.",
         "evidence": [
+            "src/Filament/Resources/StructuredContentItems/Actions/PutContentOnPageAction.php",
+            "src/Bridges/LayoutBuilder/PlaceStructuredContentOnPageAction.php",
+            "src/Bridges/LayoutBuilder/StructuredContentWidgetItems.php",
+            "tests/Integration/LayoutBuilder/StructuredContentWidgetTest.php",
             "capell.json",
             "src/Manifest/StructuredContentThemeAdapterContribution.php",
             "src/Manifest/StructuredContentSectionAdapterContribution.php",

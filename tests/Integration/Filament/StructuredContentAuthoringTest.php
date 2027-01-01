@@ -244,6 +244,21 @@ it('does not let site editors open shared or other site items for editing', func
         ->assertCanNotSeeTableRecords([$other]);
 });
 
+it('says that the site of an item was deleted', function (): void {
+    $deletedSite = $this->createStructuredContentSite('Site to delete');
+    $item = StructuredContentItem::factory()->create(['site_id' => $deletedSite]);
+    DB::table('structured_content_items')->where('id', $item->getKey())->update(['site_id' => null]);
+    $this->actingAs(new StructuredContentGlobalTestUser);
+
+    Livewire::test(ListStructuredContentItems::class)
+        ->assertCanSeeTableRecords([$item])
+        ->assertSee(__('capell-structured-content-library::admin.deleted_site'));
+
+    Livewire::test(EditStructuredContentItem::class, ['record' => $item->getRouteKey()])
+        ->call('save')
+        ->assertHasFormErrors(['site_id' => 'required']);
+});
+
 it('checks each record scope for bulk mutations', function (string $operation): void {
     $site = $this->createStructuredContentSite('Bulk editor site');
     $shared = StructuredContentItem::factory()->create(['site_id' => null]);
@@ -719,6 +734,7 @@ it('keeps hidden and deleted sort values unchanged while swapping visible slots'
     $hidden = StructuredContentItem::factory()->create(['site_id' => $site, 'sort_order' => 20, 'status' => 'draft']);
     $deleted = StructuredContentItem::factory()->create(['site_id' => null, 'sort_order' => 25, 'status' => 'published']);
     $deleted->delete();
+
     $last = StructuredContentItem::factory()->create(['site_id' => $site, 'sort_order' => 30, 'status' => 'published']);
 
     Livewire::test(ListStructuredContentItems::class)->filterTable('status', 'published')
@@ -840,4 +856,23 @@ it('escapes the other attributes beside one that holds the number zero', functio
 
             return true;
         });
+});
+
+it('publishes a scheduled item now when its date is cleared', function (): void {
+    $this->actingAs(new StructuredContentGlobalTestUser);
+    $item = StructuredContentItem::factory()->type(StructuredContentType::Service)->create([
+        'site_id' => null,
+        'title' => 'Planned service',
+        'status' => 'published',
+        'published_at' => now()->addMonth(),
+    ]);
+
+    expect(BuildPublicStructuredContentItemsAction::run(StructuredContentType::Service))->toBe([]);
+
+    Livewire::test(EditStructuredContentItem::class, ['record' => $item->getRouteKey()])
+        ->fillForm(['published_at' => null])
+        ->call('save')
+        ->assertHasNoFormErrors();
+
+    expect(BuildPublicStructuredContentItemsAction::run(StructuredContentType::Service))->toHaveCount(1);
 });

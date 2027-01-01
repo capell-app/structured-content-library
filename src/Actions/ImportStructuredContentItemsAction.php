@@ -40,7 +40,8 @@ final class ImportStructuredContentItemsAction
 
             $existing = $this->existingItem($data);
 
-            if ($existing instanceof StructuredContentItem && ! $updateExisting) {
+            // Somebody deleted this item. Its key stays taken, so creating it again would add another copy at every run.
+            if ($existing instanceof StructuredContentItem && ($existing->trashed() || ! $updateExisting)) {
                 $skipped++;
 
                 continue;
@@ -77,8 +78,9 @@ final class ImportStructuredContentItemsAction
         }
 
         return StructuredContentItem::query()
+            ->withTrashed()
             ->where('type', $data->type)
-            ->where('site_id', $data->siteId)
+            ->where('site_scope_key', StructuredContentItem::scopeKeyForSiteId($data->siteId))
             ->where('slug', $slug)
             ->first();
     }

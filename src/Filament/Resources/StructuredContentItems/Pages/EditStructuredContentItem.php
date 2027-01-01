@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\Pages;
 
+use Capell\Admin\Filament\Concerns\KeepsTypedWork;
 use Capell\Core\Facades\CapellCore;
 use Capell\StructuredContentLibrary\Actions\BuildPublicStructuredContentItemDataAction;
 use Capell\StructuredContentLibrary\Actions\BuildStructuredContentTranslationFormStateAction;
@@ -11,9 +12,11 @@ use Capell\StructuredContentLibrary\Actions\RestoreStructuredContentRevisionActi
 use Capell\StructuredContentLibrary\Actions\UpdateStructuredContentItemAction;
 use Capell\StructuredContentLibrary\Bridges\PublishingStudioRevisionsHeaderActionBridge;
 use Capell\StructuredContentLibrary\Data\StructuredContentItemData;
+use Capell\StructuredContentLibrary\Enums\StructuredContentStatus;
 use Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\StructuredContentItemResource;
 use Capell\StructuredContentLibrary\Models\StructuredContentItem;
 use Capell\StructuredContentLibrary\Support\StructuredContentRevisions;
+use Capell\StructuredContentLibrary\Support\StructuredContentRevisionWords;
 use Carbon\CarbonImmutable;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
@@ -30,6 +33,8 @@ use Override;
 
 class EditStructuredContentItem extends EditRecord
 {
+    use KeepsTypedWork;
+
     protected static string $resource = StructuredContentItemResource::class;
 
     /**
@@ -66,7 +71,17 @@ class EditStructuredContentItem extends EditRecord
             return $record;
         }
 
-        return UpdateStructuredContentItemAction::run($record, StructuredContentItemData::from($data));
+        $content = StructuredContentItemData::from($data);
+
+        // The form says that a blank date publishes now. The action keeps the stored date instead, so that an import
+        // without one cannot put a scheduled item live early.
+        if ($content->publishedAt === null
+            && $content->status === StructuredContentStatus::Published
+            && $record->published_at?->isFuture() === true) {
+            $content = StructuredContentItemData::from([...$data, 'published_at' => now()->format(DATE_ATOM)]);
+        }
+
+        return UpdateStructuredContentItemAction::run($record, $content);
     }
 
     #[Override]
@@ -163,11 +178,11 @@ class EditStructuredContentItem extends EditRecord
             $time = $revision['created_at'] === null
                 ? ''
                 : CarbonImmutable::parse($revision['created_at'])->setTimezone(FilamentTimezone::get())->settings(['locale' => app()->getLocale()])->translatedFormat('j M Y H:i T');
-            $replacements = ['version' => $revision['version'], 'event' => $revision['event'], 'time' => $time];
+            $replacements = ['version' => $revision['version'], 'event' => StructuredContentRevisionWords::event($revision['event']), 'time' => $time];
 
             $options[$revision['id']] = $revision['changed'] === []
                 ? __('capell-structured-content-library::admin.revision_option', $replacements)
-                : __('capell-structured-content-library::admin.revision_option_changes', [...$replacements, 'fields' => implode(', ', $revision['changed'])]);
+                : __('capell-structured-content-library::admin.revision_option_changes', [...$replacements, 'fields' => implode(', ', array_map(StructuredContentRevisionWords::field(...), $revision['changed']))]);
         }
 
         return $options;

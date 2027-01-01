@@ -50,6 +50,14 @@
             "class": "Capell\\StructuredContentLibrary\\Manifest\\StructuredContentModelsContribution"
         },
         {
+            "type": "configurator",
+            "class": "Capell\\StructuredContentLibrary\\Manifest\\StructuredContentConfiguratorsContribution",
+            "configuratorClasses": [
+                "Capell\\StructuredContentLibrary\\Bridges\\LayoutBuilder\\StructuredContentWidgetConfigurator"
+            ],
+            "groups": ["Widget"]
+        },
+        {
             "type": "agent-capability",
             "class": "Capell\\StructuredContentLibrary\\Manifest\\StructuredContentSectionAdapterContribution",
             "capability": "content-section-adapter",
@@ -120,7 +128,12 @@
         "View:StructuredContentItem",
         "Create:StructuredContentItem",
         "Update:StructuredContentItem",
-        "Delete:StructuredContentItem"
+        "Delete:StructuredContentItem",
+        "DeleteAny:StructuredContentItem",
+        "Restore:StructuredContentItem",
+        "RestoreAny:StructuredContentItem",
+        "ForceDelete:StructuredContentItem",
+        "ForceDeleteAny:StructuredContentItem"
     ],
     "capabilities": ["structured-content-library"],
     "security": {
@@ -158,7 +171,12 @@
                 "View:StructuredContentItem",
                 "Create:StructuredContentItem",
                 "Update:StructuredContentItem",
-                "Delete:StructuredContentItem"
+                "Delete:StructuredContentItem",
+                "DeleteAny:StructuredContentItem",
+                "Restore:StructuredContentItem",
+                "RestoreAny:StructuredContentItem",
+                "ForceDelete:StructuredContentItem",
+                "ForceDeleteAny:StructuredContentItem"
             ]
         }
     },
@@ -196,13 +214,13 @@
     },
     "marketplace": {
         "summary": "Edit testimonials, FAQs, team members, services and other repeat content once, in nine kinds of record, and publish by site and date.",
-        "description": "Keep testimonials, case studies, team members, services, FAQs, resources, partners, locations and logos as records in the admin instead of retyping them on each page. Choose a site or share a record across all of them, save drafts, archive old ones and preview what is saved. A theme or section displays the published records.",
+        "description": "Keep testimonials, case studies, team members, services, FAQs, resources, partners, locations and logos as records in the admin instead of retyping them on each page. Choose a site or share a record across all of them, save drafts, archive old ones and preview what is saved. Show one kind on a page with Layout Builder, or let a theme or section display the published records.",
         "problem": "A team member changed job title and I am hunting for every page that still shows the old one.",
         "outcome": "Repeat content is edited once and published to one site or all of them, now or from a date.",
         "faq": [
             {
                 "question": "Does a record appear on my pages as soon as it is published?",
-                "answer": "Only once a developer has added it to your theme or a section. Drafts and archived records never reach the site."
+                "answer": "With Layout Builder installed, you choose Show on a page, the kind of record and the page. Without it, a developer adds the records to your theme or a section. Drafts and archived records never reach the site."
             },
             {
                 "question": "Can I schedule a record to go live and to leave?",
@@ -218,6 +236,11 @@
             }
         ],
         "screenshots": [
+            {
+                "path": "docs/screenshots/structured-content-library-close-up.webp",
+                "alt": "Content list with a team member, a question, a testimonial and a service.",
+                "caption": "Keep people, questions, quotes and places once and use them on any page."
+            },
             {
                 "path": "docs/assets/marketplace/listing-structured-content-list.png",
                 "alt": "Structured Content Items table of six items with type, status, published date, sort order and Edit links",

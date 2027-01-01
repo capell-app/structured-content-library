@@ -15,6 +15,7 @@ use Capell\StructuredContentLibrary\Data\StructuredContentTranslationData;
 use Capell\StructuredContentLibrary\Enums\StructuredContentStatus;
 use Capell\StructuredContentLibrary\Enums\StructuredContentType;
 use Capell\StructuredContentLibrary\Support\StructuredContentRevisions;
+use Capell\StructuredContentLibrary\Support\StructuredContentRevisionWords;
 use Capell\StructuredContentLibrary\Tests\Fixtures\StructuredContentGlobalTestUser;
 use Capell\StructuredContentLibrary\Tests\StructuredContentLibraryTestCase;
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -194,6 +195,18 @@ describe('with Publishing Studio', function (): void {
             ->and($restored->payload?->quote)->toBe('Capell saves us hours.')
             ->and($restored->translations()->pluck('title')->all())->toBe(['Ada Exemple'])
             ->and(StructuredContentRevisions::history($restored)[0]['event'])->toBe('restored');
+    });
+
+    it('names what a revision changed in words of the reader, never by column', function (): void {
+        $item = CreateStructuredContentItemAction::run(testimonialData('Ada Example'));
+        $first = StructuredContentRevisions::history($item)[0];
+
+        app()->setLocale('de');
+
+        expect($first['changed'])->not->toBeEmpty()
+            ->and(StructuredContentRevisionWords::event($first['event']))->toBe('veröffentlicht')
+            ->and(StructuredContentRevisionWords::field('payload'))->toBe('Angaben zum Typ')
+            ->and(array_intersect(array_map(StructuredContentRevisionWords::field(...), $first['changed']), $first['changed']))->toBe([]);
     });
 
     it('refuses to restore another record revision', function (): void {

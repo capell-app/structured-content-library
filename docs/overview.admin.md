@@ -1,6 +1,16 @@
 ## What it does
 
-Structured Content Library stores reusable typed records for case studies, testimonials, team members, services, FAQs, resources, partners, locations, and logos. Themes and packages can consume the records as hydrated public data, but this package does not add a page, widget, route, or public template by itself.
+Structured Content Library stores reusable typed records for case studies, testimonials, team members, services, FAQs, resources, partners, locations, and logos. Themes and packages can consume the records as hydrated public data. With Layout Builder installed the package also adds a widget that shows them.
+
+## Show records on a page
+
+This needs Layout Builder.
+
+1. On the **Reusable content** list, choose **Show on a page**.
+2. Choose the kind of record and the page. The list holds the pages whose layout you may change.
+3. The records stand straight after the words of the page. Choosing the same kind and page again changes nothing.
+
+The widget shows every published record of that kind that belongs to the site of the page or to all sites, in the order of the list. New records appear by themselves, and while there are none the page shows nothing in that place. In the layout of the page you can move the widget, give it a heading, choose another kind and set how many records it shows, up to 100. Questions open and close, testimonials stand as quotations, logos and partners as a row of pictures and all others as cards.
 
 Each item can hold a translation per site language: a title, summary, body and payload that replace the item's own wording on pages in that language. A page in a language without a translation falls back through the site's language chain, then to the item's own wording. Testimonials, team members and resources take an image, and partners and logos take a logo, stored as Capell media; public data carries the file's URL, width, height and alt text, never media IDs.
 
@@ -11,6 +21,8 @@ Go to **Settings > Reusable content**. The list shows title, type, Site, status,
 Choose **Site** to control where an item can be reused. Site editors see only their assigned Sites, with the first available Site selected initially. Global administrators can choose any Site or explicitly select **All sites** to share the item across the installation. Existing items retain their saved scope when reopened. Site-specific items are returned alongside global items only for that Site. The same slug can therefore exist in different Site scopes, but global and site-specific records are not automatically treated as overrides.
 
 The admin list includes items assigned to the actor's Sites and global items; global actors can see every Site. Create/update Actions enforce the actor's Site scope. Only global administrators can edit, delete, restore or force-delete shared items. Bulk actions check each selected record's policy; Site editors retain read access to shared items.
+
+When a Site is deleted for good, its items stay in the list of a global administrator as **Site deleted** and appear on no page. Open an item and choose a Site or **All sites** to use it again, or delete it.
 
 ## Create and publish an item
 
@@ -32,7 +44,7 @@ Use **Preview saved content** on the edit page to inspect the saved values throu
 
 ## Visibility and cache behaviour
 
-Public adapters return only items whose status is **Published** and whose Published at value is empty/past. Publishing without a date records the current time. Future dates become visible from database queries when the time arrives; there is no scheduler, queue, or publishing retry job. Draft and Archived always remain out of public output even if they retain an earlier publication date.
+Public adapters return only items whose status is **Published** and whose Published at value is empty/past. Publishing without a date records the current time. Future dates become visible from database queries when the time arrives, without a queue. Pages kept in a cache follow when the scheduled command below runs. Draft and Archived always remain out of public output even if they retain an earlier publication date.
 
 Items are ordered by Sort order, then title and ID. A section that shows only a few items reads only that many from the database. Public results are cached separately by Site, locale, requested types and limit for `public_cache_ttl_seconds` (five minutes by default), and never past the next publication or end date. Saving, deleting, restoring, or force-deleting an item, or changing its picture or translation, clears the package cache, Core's page caches and the affected sites' fragment and CDN entries. A scheduled `structured-content-library:invalidate-due-caches` command does the same each minute for records whose publication or end date has passed.
 

@@ -15,6 +15,7 @@ use Filament\Support\Facades\FilamentTimezone;
 use Illuminate\Contracts\Cache\Repository;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 require_once dirname(__DIR__, 2) . '/StructuredContentLibraryTestCase.php';
 
@@ -80,6 +81,28 @@ it('builds public-safe structured content items for theme and section adapters',
         ->and($payload)->not->toContain('capell-app/structured-content-library')
         ->and($payload)->not->toContain('Filament')
         ->and($payload)->not->toContain('signed');
+});
+
+it('lets a deleted site take its content with it', function (): void {
+    $deletedSiteId = $this->createStructuredContentSite('Deleted site');
+    $otherSiteId = $this->createStructuredContentSite('Remaining site');
+
+    StructuredContentItem::factory()->published()->type(StructuredContentType::Testimonial)->create([
+        'site_id' => $deletedSiteId,
+        'title' => 'Said about the deleted site',
+    ]);
+    StructuredContentItem::factory()->published()->type(StructuredContentType::Testimonial)->create([
+        'title' => 'Said about every site',
+    ]);
+
+    // What the database's own rule does when the site's row goes. SQLite does not follow it inside a test's transaction.
+    DB::table('structured_content_items')->where('site_id', $deletedSiteId)->update(['site_id' => null]);
+
+    $onOtherSite = BuildPublicStructuredContentItemsAction::run(StructuredContentType::Testimonial, $otherSiteId);
+    $onEverySite = BuildPublicStructuredContentItemsAction::run(StructuredContentType::Testimonial);
+
+    expect(array_column($onOtherSite, 'title'))->toBe(['Said about every site'])
+        ->and(array_column($onEverySite, 'title'))->toBe(['Said about every site']);
 });
 
 it('limits public structured content adapter output', function (): void {
@@ -232,7 +255,7 @@ it('changes availability at the publication instant even when the adapter was ca
             ->and(DescribeStructuredContentAvailabilityAction::run($item))
             ->toBe(__('capell-structured-content-library::admin.available'));
     } finally {
-        FilamentTimezone::set(null);
+        FilamentTimezone::set();
         $this->travelBack();
     }
 });

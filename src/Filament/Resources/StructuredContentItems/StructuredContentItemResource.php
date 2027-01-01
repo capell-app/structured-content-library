@@ -121,8 +121,8 @@ class StructuredContentItemResource extends Resource implements DeclaresListKit
                 ->schema([
                     TextEntry::make('saved_availability')
                         ->label(__('capell-structured-content-library::admin.saved_availability'))
-                        ->state(fn (?StructuredContentItem $record): string => $record === null ? '' : DescribeStructuredContentAvailabilityAction::run($record))
-                        ->visible(fn (?StructuredContentItem $record): bool => $record !== null),
+                        ->state(fn (?StructuredContentItem $record): string => $record instanceof StructuredContentItem ? DescribeStructuredContentAvailabilityAction::run($record) : '')
+                        ->visible(fn (?StructuredContentItem $record): bool => $record instanceof StructuredContentItem),
                     TextInput::make('title')
                         ->label(__('capell-structured-content-library::admin.title'))
                         ->required()
@@ -140,7 +140,7 @@ class StructuredContentItemResource extends Resource implements DeclaresListKit
                             ? null
                             : SiteAccess::current()->query(Site::class)->orderBy('name')->first()?->id)
                         ->afterStateHydrated(function (Select $component, ?StructuredContentItem $record): void {
-                            if ($record instanceof StructuredContentItem && $record->site_id === null) {
+                            if ($record instanceof StructuredContentItem && $record->isShared()) {
                                 $component->state('all');
                             }
                         })
@@ -251,7 +251,9 @@ class StructuredContentItemResource extends Resource implements DeclaresListKit
                     ->sortable(),
                 TextColumn::make('site.name')
                     ->label(__('capell-structured-content-library::admin.site'))
-                    ->placeholder(__('capell-structured-content-library::admin.all_sites')),
+                    ->placeholder(static fn (StructuredContentItem $record): string => $record->isShared()
+                        ? __('capell-structured-content-library::admin.all_sites')
+                        : __('capell-structured-content-library::admin.deleted_site')),
                 TextColumn::make('status')
                     ->label(__('capell-structured-content-library::admin.status'))
                     ->formatStateUsing(fn (StructuredContentStatus|string|null $state): string => self::formatStatus($state))
@@ -521,9 +523,8 @@ class StructuredContentItemResource extends Resource implements DeclaresListKit
     }
 
     /**
-     * StructuredContentItem carries a nullable site_id (null means visible
-     * portfolio-wide, mirroring the model's own visibleToSite() scope and
-     * the policy's canUseRecordSite()). Without this, the admin table lists
+     * A record with the scope key "global" is visible portfolio-wide, mirroring
+     * the model's own visibleToSite() scope. Without this, the admin table lists
      * every site's items to any actor with view_any, regardless of which
      * site(s) they are assigned to.
      *
@@ -541,7 +542,7 @@ class StructuredContentItemResource extends Resource implements DeclaresListKit
         $assignedSiteIds = resolve(UserAccess::class)->assignedSiteIds($actor);
 
         return $query->where(function (Builder $query) use ($assignedSiteIds): void {
-            $query->whereNull('site_id');
+            $query->where('site_scope_key', StructuredContentItem::scopeKeyForSiteId(null));
 
             if ($assignedSiteIds->isNotEmpty()) {
                 $query->orWhereIn('site_id', $assignedSiteIds);

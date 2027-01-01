@@ -144,5 +144,15 @@ it('schedules the publication sweep every minute on one server', function (): vo
 });
 
 it('runs the publication sweep from the console', function (): void {
-    expect(Artisan::call('structured-content-library:invalidate-due-caches'))->toBe(0);
+    $this->travelTo(CarbonImmutable::parse('2026-07-06 08:59:00', 'UTC'));
+    Cache::forget(InvalidateDueScheduledStructuredContentCachesAction::CHECKPOINT_CACHE_KEY);
+    StructuredContentItem::factory()->type(StructuredContentType::Testimonial)->create([
+        'status' => StructuredContentStatus::Published,
+        'published_at' => CarbonImmutable::parse('2026-07-06 09:00:00', 'UTC'),
+    ]);
+    $cache = cachePageHtml();
+    $this->travelTo(CarbonImmutable::parse('2026-07-06 09:00:30', 'UTC'));
+
+    expect(Artisan::call('structured-content-library:invalidate-due-caches'))->toBe(0)
+        ->and($cache->getFromCache('page-12-1-html'))->toBeNull();
 });

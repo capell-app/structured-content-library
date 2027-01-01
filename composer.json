@@ -11,15 +11,15 @@
     "license": "MIT",
     "authors": [
         {
-            "name": "Howdu",
-            "email": "capell.app26@gmail.com",
+            "name": "Capell",
+            "email": "appcapello@gmail.com",
             "role": "Developer"
         }
     ],
     "require": {
         "php": "^8.4",
-        "capell-app/admin": "^1.0.100",
-        "capell-app/core": "^1.0.100",
+        "capell-app/admin": "^1.0.101",
+        "capell-app/core": "^1.0.101",
         "filament/forms": "^5.12.1",
         "filament/support": "^5.12.1",
         "lorisleiva/laravel-actions": "^2.8",
@@ -27,7 +27,11 @@
         "spatie/laravel-package-tools": "^1.14.1",
         "ueberdosis/tiptap-php": "^2.2"
     },
+    "conflict": {
+        "capell-app/layout-builder": "<1.0.68"
+    },
     "suggest": {
+        "capell-app/layout-builder": "Adds the block that shows structured content on Layout Builder pages.",
         "capell-app/publishing-studio": "Keeps a revision history of published structured content and lets editors restore an earlier version."
     },
     "autoload": {

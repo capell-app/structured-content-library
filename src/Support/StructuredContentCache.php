@@ -50,7 +50,7 @@ final class StructuredContentCache
         $typeValues = array_values(array_unique($typeValues));
         sort($typeValues);
 
-        $cacheKey = self::key('public-items-by-types-v4', [
+        $cacheKey = self::key('public-items-by-types-v5', [
             'locale' => app()->getLocale(),
             'site_id' => $siteId,
             'types' => implode(',', $typeValues),

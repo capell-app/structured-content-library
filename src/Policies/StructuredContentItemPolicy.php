@@ -105,13 +105,12 @@ final class StructuredContentItemPolicy
 
     private function canUseRecordSite(User $user, StructuredContentItem $record): bool
     {
-        $siteId = $record->site_id;
-
-        if ($siteId === null || SiteScope::isGlobalActor($user)) {
+        if ($record->isShared() || SiteScope::isGlobalActor($user)) {
             return true;
         }
 
-        return resolve(UserAccess::class)->assignedSiteIds($user)->contains((int) $siteId);
+        return $record->site_id !== null
+            && resolve(UserAccess::class)->assignedSiteIds($user)->contains((int) $record->site_id);
     }
 
     private function canMutateRecordSite(User $user, StructuredContentItem $record): bool

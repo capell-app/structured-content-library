@@ -8,7 +8,8 @@ use Capell\StructuredContentLibrary\Enums\StructuredContentType;
 use Capell\StructuredContentLibrary\Models\StructuredContentItem;
 use Capell\StructuredContentLibrary\Tests\Fixtures\StructuredContentGlobalTestUser;
 use Capell\StructuredContentLibrary\Tests\StructuredContentLibraryTestCase;
-use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 require_once dirname(__DIR__, 2) . '/StructuredContentLibraryTestCase.php';
 
@@ -70,6 +71,24 @@ it('can skip existing structured content records during imports', function (): v
         ->and($result->updated)->toBe(0)
         ->and($result->skipped)->toBe(1)
         ->and(StructuredContentItem::query()->first()?->title)->toBe('Strategy');
+});
+
+it('leaves the content of a deleted site alone when content for all sites is imported', function (): void {
+    $ofDeletedSite = StructuredContentItem::factory()->type(StructuredContentType::Service)->create([
+        'site_id' => $this->createStructuredContentSite('Site to delete'),
+        'slug' => 'strategy',
+        'title' => 'Strategy of the deleted site',
+    ]);
+    // What the database's own rule does when the site's row goes. SQLite does not follow it inside a test's transaction.
+    DB::table('structured_content_items')->where('id', $ofDeletedSite->getKey())->update(['site_id' => null]);
+
+    $row = ['type' => StructuredContentType::Service, 'title' => 'Strategy', 'slug' => 'strategy'];
+    $first = ImportStructuredContentItemsAction::run([$row]);
+    $second = ImportStructuredContentItemsAction::run([$row]);
+
+    expect($first->created)->toBe(1)
+        ->and($second->updated)->toBe(1)
+        ->and($ofDeletedSite->refresh()->title)->toBe('Strategy of the deleted site');
 });
 
 it('deduplicates imports by generated slug when no slug is supplied', function (): void {
@@ -138,4 +157,22 @@ it('still authorises an import made by a signed-in editor', function (): void {
     ImportStructuredContentItemsAction::run([
         ['type' => StructuredContentType::Faq, 'title' => 'Out of scope', 'site_id' => $otherSiteId],
     ]);
-})->throws(AuthorizationException::class);
+})->throws(AccessDeniedHttpException::class);
+
+it('leaves a deleted item deleted however often the import runs again', function (): void {
+    $record = [
+        'type' => StructuredContentType::Service,
+        'status' => StructuredContentStatus::Published,
+        'title' => 'Strategy',
+        'slug' => 'strategy',
+    ];
+    ImportStructuredContentItemsAction::run([$record]);
+    StructuredContentItem::query()->sole()->delete();
+
+    ImportStructuredContentItemsAction::run([$record]);
+    $result = ImportStructuredContentItemsAction::run([$record]);
+
+    expect($result->skipped)->toBe(1)
+        ->and(StructuredContentItem::query()->count())->toBe(0)
+        ->and(StructuredContentItem::withTrashed()->count())->toBe(1);
+});

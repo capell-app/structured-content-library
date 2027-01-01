@@ -40,6 +40,7 @@ Structured Content Library is an **Available** Capell package in the **Capell Es
 ### Filament classes
 
 - `StructuredContentMediaUpload`
+- `PutContentOnPageAction`
 - `CreateStructuredContentItem`
 - `EditStructuredContentItem`
 - `ListStructuredContentItems`
@@ -118,6 +119,7 @@ Structured Content Library is an **Available** Capell package in the **Capell Es
 - `agent-capability: Capell\StructuredContentLibrary\Manifest\StructuredContentSectionAdapterContribution`
 - `agent-capability: Capell\StructuredContentLibrary\Manifest\StructuredContentThemeAdapterContribution`
 - `asset: Capell\StructuredContentLibrary\Manifest\StructuredContentAssetsContribution`
+- `configurator: Capell\StructuredContentLibrary\Manifest\StructuredContentConfiguratorsContribution`
 - `console-command: Capell\StructuredContentLibrary\Manifest\StructuredContentConsoleCommandsContribution`
 - `model: Capell\StructuredContentLibrary\Manifest\StructuredContentModelsContribution`
 - `scheduled-job: Capell\StructuredContentLibrary\Manifest\StructuredContentScheduledPublicationContribution`
@@ -129,6 +131,8 @@ Structured Content Library is an **Available** Capell package in the **Capell Es
 ### Blade views
 
 - `packages/structured-content-library/resources/views/admin/preview.blade.php`
+- `packages/structured-content-library/resources/views/components/widget/items.blade.php`
+- `packages/structured-content-library/resources/views/components/widget/section.blade.php`
 - `packages/structured-content-library/resources/views/forms/type-cards.blade.php`
 
 ### Cache tags

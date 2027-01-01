@@ -7,6 +7,7 @@ namespace Capell\StructuredContentLibrary\Filament\Resources\StructuredContentIt
 use Capell\Admin\Filament\ListKit\Contracts\DeclaresListKit;
 use Capell\Admin\Filament\ListKit\ListKit;
 use Capell\StructuredContentLibrary\Actions\MergeStructuredContentReorderAction;
+use Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\Actions\PutContentOnPageAction;
 use Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\StructuredContentItemResource;
 use Capell\StructuredContentLibrary\Models\StructuredContentItem;
 use Filament\Actions\CreateAction;
@@ -63,6 +64,7 @@ class ListStructuredContentItems extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
+            PutContentOnPageAction::make(),
             CreateAction::make()
                 ->label(__('capell-structured-content-library::admin.create_action')),
         ];

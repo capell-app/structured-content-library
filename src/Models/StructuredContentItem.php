@@ -145,6 +145,12 @@ class StructuredContentItem extends Model implements HasMedia
             ->acceptsMimeTypes(self::MEDIA_MIME_TYPES);
     }
 
+    /** Whether every site shows the item. An item of a deleted site keeps the key of that site, so it is not shared. */
+    public function isShared(): bool
+    {
+        return $this->site_scope_key === self::scopeKeyForSiteId(null);
+    }
+
     #[Override]
     protected static function booted(): void
     {
@@ -216,15 +222,12 @@ class StructuredContentItem extends Model implements HasMedia
      */
     protected function scopeVisibleToSite(Builder $query, ?int $siteId): Builder
     {
-        if ($siteId === null) {
-            return $query->whereNull('site_id');
-        }
-
-        return $query->where(function (Builder $siteQuery) use ($siteId): void {
-            $siteQuery
-                ->whereNull('site_id')
-                ->orWhere('site_id', $siteId);
-        });
+        // Ask the scope key, not site_id: when a site is deleted for good its records lose their site_id,
+        // and an empty site_id alone would hand them to every other site.
+        return $query->whereIn('site_scope_key', array_unique([
+            self::scopeKeyForSiteId(null),
+            self::scopeKeyForSiteId($siteId),
+        ]));
     }
 
     /**

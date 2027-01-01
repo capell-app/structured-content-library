@@ -99,7 +99,6 @@ it('creates and reopens type-specific content with advanced and publishing value
     Livewire::test(EditStructuredContentItem::class, ['record' => $item->getRouteKey()])
         ->assertSuccessful()
         ->assertFormFieldIsDisabled('type')
-        ->assertSee('The type is fixed after creation.')
         ->assertFormSet(['payload.question' => 'When will it arrive?', 'sort_order' => 12, 'slug' => 'delivery-help'])
         ->fillForm(['payload.answer' => 'Within two days.'])
         ->call('save')

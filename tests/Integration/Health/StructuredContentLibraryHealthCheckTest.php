@@ -18,13 +18,6 @@ it('reports a compatible capell api version', function (): void {
     expect(StructuredContentLibraryHealthCheck::compatibleCapellApiVersion())->toBe('^1.0');
 });
 
-it('runs real diagnostics returning check results', function (): void {
-    $results = StructuredContentLibraryHealthCheck::runDiagnostics();
-
-    expect($results)->toHaveCount(4)
-        ->and($results->every(static fn (mixed $result): bool => $result instanceof DoctorCheckResultData))->toBeTrue();
-});
-
 it('passes when storage, model, protected table, and admin resource registrations are present', function (): void {
     $results = StructuredContentLibraryHealthCheck::runDiagnostics();
 

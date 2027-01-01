@@ -13,6 +13,7 @@ use Capell\Core\Support\Packages\AbstractPackageServiceProvider;
 use Capell\Core\Support\TableName;
 use Capell\Frontend\Support\Cache\CacheInvalidationRegistry;
 use Capell\StructuredContentLibrary\Actions\InvalidateStructuredContentPublicOutputAction;
+use Capell\StructuredContentLibrary\Bridges\LayoutBuilder\StructuredContentLayoutBuilderBridge;
 use Capell\StructuredContentLibrary\Console\Commands\InvalidateDueScheduledStructuredContentCachesCommand;
 use Capell\StructuredContentLibrary\Console\Commands\SeedStructuredContentScreenshotFixtureCommand;
 use Capell\StructuredContentLibrary\Enums\ResourceEnum;
@@ -82,6 +83,8 @@ final class StructuredContentLibraryServiceProvider extends AbstractPackageServi
             ->registerCacheInvalidationDependencies()
             ->registerPublicOutputObservers()
             ->registerScheduledPublicationInvalidation();
+
+        StructuredContentLayoutBuilderBridge::register($this->app);
     }
 
     private function registerModels(): self

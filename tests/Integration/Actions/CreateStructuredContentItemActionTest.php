@@ -10,10 +10,10 @@ use Capell\StructuredContentLibrary\Enums\StructuredContentType;
 use Capell\StructuredContentLibrary\Models\StructuredContentItem;
 use Capell\StructuredContentLibrary\Tests\Fixtures\StructuredContentGlobalTestUser;
 use Capell\StructuredContentLibrary\Tests\StructuredContentLibraryTestCase;
-use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 
 require_once dirname(__DIR__, 2) . '/StructuredContentLibraryTestCase.php';
 
@@ -166,22 +166,21 @@ it('rejects a scoped actor creating content for another site or global scope', f
 
     $data = new StructuredContentItemData(
         type: StructuredContentType::Service,
-        status: StructuredContentStatus::Draft,
         title: 'Foreign service',
-        content: '<p>Denied</p>',
         siteId: 20,
+        status: StructuredContentStatus::Draft,
+        content: '<p>Denied</p>',
     );
 
     expect(fn (): StructuredContentItem => CreateStructuredContentItemAction::run($data))
-        ->toThrow(AuthorizationException::class);
+        ->toThrow(AccessDeniedHttpException::class);
 
     expect(fn (): StructuredContentItem => CreateStructuredContentItemAction::run(new StructuredContentItemData(
         type: StructuredContentType::Service,
-        status: StructuredContentStatus::Draft,
         title: 'Global service',
+        status: StructuredContentStatus::Draft,
         content: '<p>Denied</p>',
-        siteId: null,
-    )))->toThrow(AuthorizationException::class);
+    )))->toThrow(AccessDeniedHttpException::class);
 });
 
 it('reserves slugs used by soft deleted records', function (): void {

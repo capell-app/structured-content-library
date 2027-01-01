@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\Pages;
 
+use Capell\Admin\Filament\Concerns\KeepsTypedWork;
 use Capell\StructuredContentLibrary\Actions\CreateStructuredContentItemAction;
 use Capell\StructuredContentLibrary\Data\StructuredContentItemData;
 use Capell\StructuredContentLibrary\Filament\Resources\StructuredContentItems\StructuredContentItemResource;
@@ -14,6 +15,8 @@ use Override;
 
 class CreateStructuredContentItem extends CreateRecord
 {
+    use KeepsTypedWork;
+
     protected static string $resource = StructuredContentItemResource::class;
 
     /**

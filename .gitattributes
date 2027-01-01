@@ -1,2 +1,3 @@
-/docs/screenshots export-ignore
+/docs/screenshots/* export-ignore
+/docs/screenshots/structured-content-library-close-up.webp -export-ignore
 /tests export-ignore
